@@ -10,6 +10,8 @@ class ScanStatus(StrEnum):
 class SuspiciousReason(StrEnum):
     DESCRIPTION_PATTERN = "DESCRIPTION_PATTERN"
     SUSPICIOUS_FILE = "SUSPICIOUS_FILE"
+    AI_HULUD_REPOSITORY = "AI_HULUD_REPOSITORY"
+    AI_HULUD_FILE = "AI_HULUD_FILE"
 
 @dataclass(frozen=True)
 class SuspiciousResult:
@@ -22,6 +24,7 @@ class SuspiciousResult:
 class ScanStats:
     search_description_hits: int = 0
     suspicious_files_found: int = 0
+    ai_hulud_hits: int = 0
 
 @dataclass
 class ScanResult:

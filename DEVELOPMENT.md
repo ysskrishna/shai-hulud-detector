@@ -71,3 +71,13 @@ uv run python main.py scan --org <ORGANIZATION_NAME_HERE> --workers 10
 uv run python main.py scan <USERNAME_HERE> --verbose
 ```
 
+### Run the tests
+```bash
+uv run --group dev pytest -q
+```
+
+### Scan a local folder for AI Hulud
+```bash
+uv run python main.py scan-path <PATH_HERE>
+uv run python main.py check-host
+```

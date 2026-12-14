@@ -1,0 +1,25 @@
+name: "Shai-Hulud and AI Hulud repo check"
+description: "Fail the job when the repository holds the AI Hulud agent-config kit (Claude, Gemini, Cursor, VS Code autorun files) or its delivery Action."
+author: "ysskrishna"
+branding:
+  icon: "shield"
+  color: "red"
+inputs:
+  path:
+    description: "Folder to scan, relative to the workspace"
+    required: false
+    default: "."
+runs:
+  using: "composite"
+  steps:
+    - name: Install shai-hulud-detector from this action's checkout
+      shell: bash
+      run: |
+        python3 -m venv "$RUNNER_TEMP/shai-hulud-detector"
+        "$RUNNER_TEMP/shai-hulud-detector/bin/python" -m pip install --quiet "$GITHUB_ACTION_PATH"
+    - name: Scan for AI Hulud
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+      run: |
+        "$RUNNER_TEMP/shai-hulud-detector/bin/shai-hulud-detector" scan-path "$SCAN_PATH"
