@@ -1,5 +1,5 @@
 name: "Shai-Hulud and AI Hulud repo check"
-description: "Fail the job when the repository holds the AI Hulud agent-config kit (Claude, Gemini, Cursor, VS Code autorun files) or its delivery Action."
+description: "Fail the job if the repo holds the AI Hulud kit (Claude, Gemini, Cursor or VS Code autorun files) or its delivery Action"
 author: "ysskrishna"
 branding:
   icon: "shield"
