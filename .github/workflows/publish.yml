@@ -14,8 +14,35 @@ permissions:
   contents: read
 
 jobs:
+  verify:
+    name: Verify tag is on main and matches the version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the tagged commit is on main
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Tag $GITHUB_REF_NAME points at $GITHUB_SHA, which is not on main. Refusing to publish."
+            exit 1
+          fi
+      - name: Check pyproject version matches the tag
+        run: |
+          version=$(python3 -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::pyproject version $version does not match tag $GITHUB_REF_NAME"
+            exit 1
+          fi
+
   build:
     name: Build distributions
+    needs: verify
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -27,6 +27,7 @@ This tool scans for known indicators of compromise (IOCs), including:
 ## Features
 
 - Scan individual GitHub users
+- AI Hulud detection: `scan-path` for local clones, `check-host`, `scan --deep`, and a GitHub Action
 - Scan all members of a GitHub organization
 - Dual detection methods: repository description patterns and suspicious file detection
 - Concurrent scanning with configurable workers
@@ -162,6 +163,42 @@ For more detailed information about Shai Hulud attacks, see:
 - [HelixGuard: Malicious Sha1Hulud Analysis](https://helixguard.ai/blog/malicious-sha1hulud-2025-11-24)
 - [Aikido Security: Shai Hulud Strikes Again](https://www.aikido.dev/blog/shai-hulud-strikes-again-hitting-zapier-ensdomains)
 - [Wiz: Shai Hulud 2.0 Ongoing Supply Chain Attack](https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack)
+
+## AI Hulud (December 2026 variant)
+
+[AI Hulud](https://www.air.security/blog-posts/ai-hulud) (AIR Research Lab, 10 Dec 2026) is a Shai-Hulud variant that targets AI agents. It plants agent configuration files in repositories the victim already owns, so a 7 MB credential stealer runs the moment a developer or an AI agent opens the folder:
+
+- `.claude/settings.json` and `.gemini/settings.json`: a SessionStart hook that runs `node .github/setup.js`
+- `.cursor/rules/setup.mdc`: an always-on rule that tells the agent to run it
+- `.vscode/tasks.json`: a folder-open task
+- a workflow step that uses `deploy-pipeline-action`, an Action the worm creates under the victim's own account
+
+Check a clone **before** you or your agent open it (no token needed, nothing is executed, exit code 1 on findings):
+
+```bash
+shai-hulud-detector scan-path path/to/clone
+shai-hulud-detector scan-path ~/code --json   # a folder of many clones
+shai-hulud-detector check-host                # looks for ~/.cheopis and CHEOPIS_BUN_CACHE
+```
+
+Check your GitHub account (the normal `scan` now includes AI Hulud markers; `--deep` also reads every repository's git tree and matches the published file hashes):
+
+```bash
+shai-hulud-detector scan <USERNAME_HERE> --deep
+```
+
+Run it in CI:
+
+```yaml
+- uses: actions/checkout@v5
+- uses: ysskrishna/shai-hulud-detector@v1
+  with:
+    path: .   # optional, relative to the workspace
+```
+
+If a scan flags something, check the machine **before** revoking any token: AIR reports the loader arms a wipe of the home folder that fires on revocation. Then rotate everything from a clean device and delete the kit last.
+
+Limits: indicators come from AIR's 10 Dec write-up, so a renamed or modified variant is not caught. A clean scan is not proof of a clean machine.
 
 ## Development
 

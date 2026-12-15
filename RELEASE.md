@@ -49,6 +49,12 @@ This project uses **Git tags**, **uv**, **Trusted Publishing**, and **GitHub Act
    git push origin vX.Y.Z
    ```
 4. Wait for GitHub Actions to publish the release to PyPI.
+5. Move the GitHub Action's major tag to the new release so `uses: ysskrishna/shai-hulud-detector@v1` picks it up (same major version only; a new major gets a new tag such as `v2`):
+
+   ```bash
+   git tag -fa v1 -m "v1" vX.Y.Z^{}
+   git push origin v1 --force
+   ```
 
 ## 🗑️ Deleting Tags
 

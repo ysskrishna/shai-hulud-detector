@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "shai-hulud-detector"
-version = "1.0.4"
-description = "A CLI tool to detect potential Shai Hulud npm-worm compromises in GitHub users and organizations."
+version = "1.1.0"
+description = "A CLI tool to detect Shai Hulud npm-worm and AI Hulud agent-config compromises in GitHub users, organizations and local clones."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [
@@ -16,6 +16,7 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Development Status :: 5 - Production/Stable",
@@ -48,10 +49,20 @@ keywords = [
     "indicators-of-compromise",
     "github-security",
     "npm-security",
+    "ai-hulud",
+    "ai-agent-security",
+    "claude-code",
+    "cursor",
+    "gemini-cli",
 ]
 dependencies = [
   "typer>=0.9.0",
   "PyGithub>=2.1.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
 ]
 
 [project.scripts]
