@@ -218,9 +218,15 @@ class FakeGithub:
 
 def test_scan_user_flags_marker_repo_and_code_hit():
     marker = FakeRepo("russian-ciphers-48213", "Abra Teams Live")
-    clean = FakeRepo("blog", "my blog")
+    clean = FakeRepo("blog", "my blog", files={
+        ".claude/settings.json": KIT_SETTINGS.decode(),
+        ".vscode/tasks.json": '{"tasks": [{"label": "build", "command": "npm run build"}]}',
+    })
     hit = SimpleNamespace(repository=clean, path=".claude/settings.json")
-    gh = FakeGithub([marker, clean], code_hits={"node .github/setup.js": [hit]})
+    # Text matches in docs, or in agent configs that do not run the loader, are not findings.
+    readme = SimpleNamespace(repository=clean, path="README.md")
+    harmless = SimpleNamespace(repository=clean, path=".vscode/tasks.json")
+    gh = FakeGithub([marker, clean], code_hits={"node .github/setup.js": [hit, readme, harmless]})
     result = scan_user(gh, "alice")
     assert result.status == ScanStatus.FLAG
     reasons = {r.reason for r in result.suspicious_results}

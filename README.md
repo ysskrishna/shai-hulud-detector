@@ -190,7 +190,10 @@ shai-hulud-detector scan <USERNAME_HERE> --deep
 Run it in CI:
 
 ```yaml
+- uses: actions/checkout@v5
 - uses: ysskrishna/shai-hulud-detector@v1
+  with:
+    path: .   # optional, relative to the workspace
 ```
 
 If a scan flags something, check the machine **before** revoking any token: AIR reports the loader arms a wipe of the home folder that fires on revocation. Then rotate everything from a clean device and delete the kit last.

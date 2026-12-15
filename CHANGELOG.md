@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - AI Hulud detection (the December 2026 Shai-Hulud variant that plants AI agent configuration files, reported by AIR Research Lab on 10 Dec 2026)
-  - "scan" now also flags operator-created repositories ("Abra Teams Live", deploy-pipeline-action, deploy-hook-action, deploy-utils-action) and code-search hits for the kit
+  - "scan" now also flags operator-created repositories ("Abra Teams Live", deploy-pipeline-action, deploy-hook-action, deploy-utils-action) and code-search hits in agent-config, task, rule and workflow files whose content runs the kit
   - "scan --deep" reads every repository's git tree and matches the published blob hashes and loader sizes, plus workflow and agent-config contents
   - New "scan-path" command scans a local clone, or a folder of clones, before you or your agent open it (no token needed, nothing is executed, exit code 1 on findings, exit code 2 if the path does not exist, "--json" output)
   - New "check-host" command looks for ~/.cheopis and CHEOPIS_BUN_CACHE

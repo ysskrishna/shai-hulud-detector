@@ -82,10 +82,26 @@ def search_ai_hulud(
     for query, label in AI_HULUD_CODE_QUERIES:
         log(f"Searching code for AI Hulud kit ({label}) in {username}...")
         for item in github.search_code(query=f"user:{username} {query}"):
+            # Code search matches the text anywhere (READMEs, changelogs, security tool docs).
+            # Keep only agent-config, task, rule and workflow files whose content really runs the kit.
+            if not ai_hulud.wants_content(item.path):
+                continue
+            try:
+                content = item.repository.get_contents(item.path)
+                text = content.decoded_content.decode("utf-8", errors="replace")
+            except GithubException:
+                text = None
+            if text is None:
+                detail = item.path  # could not read it; the path alone is a kit location
+            else:
+                hits = ai_hulud.inspect_text(item.path, text)
+                if not hits:
+                    continue
+                detail = f"{item.path} ({hits[0].detail})"
             found.add(SuspiciousResult(
                 name=item.repository.name,
                 html_url=item.repository.html_url,
-                file_path=item.path,
+                file_path=detail,
                 reason=SuspiciousReason.AI_HULUD_FILE,
             ))
     if deep:
