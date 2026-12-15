@@ -1,4 +1,5 @@
 import json
+import os
 import typer
 from typing import List, Optional
 import concurrent.futures
@@ -89,8 +90,11 @@ def scan_path(
 ):
     """
     Scan a local folder for the AI Hulud kit before you or your agent open it. No token needed; nothing is executed.
-    Exit code 1 means indicators were found.
+    Exit code 1 means indicators were found; 2 means the path does not exist.
     """
+    if not os.path.exists(path):
+        typer.secho(f"[ERROR] {path}: no such file or folder", fg=typer.colors.RED, err=True)
+        raise typer.Exit(2)
     findings = ai_hulud.scan_path(path)
     _report(findings, path, as_json)
     raise typer.Exit(1 if findings else 0)
